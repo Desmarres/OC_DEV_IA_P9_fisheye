@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FishEye
 
-## Getting Started
+Prototype du site FishEye, une plateforme qui présente des photographes freelances et leurs travaux (photos et vidéos).
 
-First, run the development server:
+Le projet est construit avec **Next.js (App Router)**. Les données sont stockées dans une base **SQLite** locale, interrogée avec **Prisma**. Il n'y a pas d'API séparée : les server components appellent directement les fonctions de `app/lib/prisma-db.js`.
+
+## Technologies
+
+| Outil | Version | Rôle |
+|-------|---------|------|
+| Next.js | 16 | Framework React (App Router, server components) |
+| React | 19 | Interface |
+| Prisma | 7 | ORM : schéma, migrations, seed, client |
+| SQLite | via `@prisma/adapter-better-sqlite3` | Base de données locale (fichier `dev.db`) |
+| ESLint | 9 | Qualité du code (configuration Next.js par défaut) |
+
+## Prérequis
+
+- **Node.js** 20.19+, 22.12+ ou 24+ (versions exigées par Prisma 7)
+- **npm**
+
+## Installation
+
+Les commandes suivantes se lancent à la racine du projet.
+
+### 1. Installer les dépendances
+
+```bash
+npm install
+```
+
+### 2. Créer le fichier d'environnement
+
+Le fichier `.env` n'est pas versionné. Il faut le créer à partir du modèle `.env.example` :
+
+```bash
+# macOS / Linux / Git Bash
+cp .env.example .env
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+
+Il contient une seule variable, `DATABASE_URL`, qui indique où se trouve le fichier SQLite (`file:dev.db`, à la racine du projet).
+
+### 3. Générer le client Prisma
+
+```bash
+npx prisma generate
+```
+
+Cette commande crée le client dans `app/generated/prisma/` à partir de `prisma/schema.prisma`. Ce dossier est régénérable : il n'est pas versionné.
+
+### 4. Créer la base de données
+
+```bash
+npx prisma migrate dev
+```
+
+Cette commande crée `dev.db` et applique les migrations de `prisma/migrations/` (tables `Photographer` et `Media`).
+
+### 5. Remplir la base
+
+```bash
+npx prisma db seed
+```
+
+Cette commande exécute `prisma/seed.js` avec `tsx`, et insère les données de `data/photographer.json` et `data/media.json`.
+
+> ⚠️ À lancer **une seule fois**. Les identifiants viennent des fichiers JSON : un second lancement échoue sur une contrainte d'unicité. Pour repartir d'une base propre : `npx prisma migrate reset` (supprime toutes les données et réapplique les migrations), puis `npx prisma db seed`.
+
+### 6. Lancer le serveur de développement
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est ensuite disponible sur [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Scripts utiles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Commande | Rôle |
+|----------|------|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run start` | Serveur de production (après le build) |
+| `npm run lint` | Analyse ESLint |
+| `npx prisma studio` | Interface web pour consulter et modifier la base |
 
-## Learn More
+## Structure du projet
 
-To learn more about Next.js, take a look at the following resources:
+```
+fisheye/
+├── app/
+│   ├── generated/prisma/   # Client Prisma généré (non versionné)
+│   ├── lib/
+│   │   ├── prisma-connect.js  # Création unique du client Prisma (adaptateur SQLite)
+│   │   └── prisma-db.js       # Fonctions d'accès aux données
+│   ├── layout.js
+│   └── page.js
+├── data/                   # Données initiales (JSON) utilisées par le seed
+├── prisma/
+│   ├── migrations/         # Historique SQL du schéma
+│   ├── schema.prisma       # Modèles Photographer et Media
+│   └── seed.js             # Script de remplissage de la base
+├── public/                 # Photos, vidéos et portraits des photographes
+├── .env.example            # Modèle du fichier d'environnement
+└── prisma7.config.ts       # Configuration Prisma (schéma, migrations, seed, URL de la base)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Accès aux données
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`app/lib/prisma-db.js` expose les fonctions utilisées par les pages :
 
-## Deploy on Vercel
+| Fonction | Rôle |
+|----------|------|
+| `getAllPhotographers()` | Liste de tous les photographes |
+| `getPhotographer(id)` | Un photographe à partir de son identifiant |
+| `getAllMediasForPhotographer(photographerId)` | Médias (photos et vidéos) d'un photographe |
+| `updateNumberOfLikes(mediaId, newNumberOfLikes)` | Mise à jour du nombre de likes d'un média |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Note sur la version de Prisma
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Le guide d'installation fourni avec le projet a été écrit pour une version antérieure de Prisma. Avec Prisma 7, plusieurs points changent, et ce projet les applique :
+
+- l'URL de la base est déclarée dans `prisma7.config.ts` (lue depuis `.env`), et non plus dans `schema.prisma` ;
+- la commande de seed est déclarée dans `prisma7.config.ts`, et non plus dans `package.json` ;
+- `PrismaClient` exige un **adaptateur** : ici `PrismaBetterSqlite3` pour SQLite ;
+- le client est généré en TypeScript (`client.ts`), d'où l'utilisation de `tsx` pour exécuter le seed hors de Next.js.
