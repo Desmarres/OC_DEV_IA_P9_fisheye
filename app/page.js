@@ -1,7 +1,8 @@
 import styles from "./page.module.css";
-
 import { getAllPhotographers } from "./lib/prisma-db";
 import Header from "./components/Header/Header";
+import PhotographerDescription from "./components/PhotographerDescription/PhotographerDescription";
+import PhotographerCardLink from "./components/PhotographerCardLink/PhotographerCardLink";
 
 export default async function Home() {
   const photographers = await getAllPhotographers();
@@ -15,10 +16,20 @@ export default async function Home() {
       </Header>
 
       <main>
-        <ul>
+        <ul className={styles.listPhotographers}>
           {photographers.map((photographer) => (
             <li key={photographer.id}>
-              {photographer.name}
+              <PhotographerCardLink
+                id={photographer.id}
+                name={photographer.name}
+                portrait={photographer.portrait}
+              />
+              <PhotographerDescription
+                city={photographer.city}
+                country={photographer.country}
+                tagline={photographer.tagline}
+                price={photographer.price}
+              />
             </li>
           ))}
         </ul>

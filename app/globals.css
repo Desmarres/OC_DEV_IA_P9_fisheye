@@ -2,6 +2,7 @@
   --color-primary: #901C1C;
   --color-secondary: #DB8876;
   --color-tertiary: #D3573C;
+  --color-price: #757575;
 }
 
 * {
@@ -11,9 +12,11 @@
 }
 
 body {
-  width: 1440px;
+  width: 100%;
+  max-width: 1440px;
   margin: auto;
   padding: 24px clamp(16px, 5vw, 100px);
+  font-weight: 400;
 }
 
 a {
