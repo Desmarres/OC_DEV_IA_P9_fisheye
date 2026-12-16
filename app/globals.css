@@ -3,9 +3,12 @@
   --color-secondary: #DB8876;
   --color-tertiary: #D3573C;
   --color-price: #757575;
+  --color-background_gray: #FAFAFA;
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -22,4 +25,9 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+button {
+  all: unset;
+  cursor: pointer;
 }

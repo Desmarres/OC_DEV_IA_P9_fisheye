@@ -17,12 +17,13 @@ export default async function Home() {
 
       <main>
         <ul className={styles.listPhotographers}>
-          {photographers.map((photographer) => (
+          {photographers.map((photographer, index) => (
             <li key={photographer.id}>
               <PhotographerCardLink
                 id={photographer.id}
                 name={photographer.name}
                 portrait={photographer.portrait}
+                priority={index === 0}
               />
               <PhotographerDescription
                 city={photographer.city}

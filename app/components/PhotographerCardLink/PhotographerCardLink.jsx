@@ -2,7 +2,7 @@ import Link from "next/link";
 import styles from "./PhotographerCardLink.module.css";
 import Image from "next/image";
 
-export default function PhotographerCardLink({ id, name, portrait }) {
+export default function PhotographerCardLink({ id, name, portrait, priority = false }) {
     return (
         <Link
             href={`/photographer/${id}`}
@@ -15,6 +15,7 @@ export default function PhotographerCardLink({ id, name, portrait }) {
                     className={styles.portrait}
                     fill
                     sizes="200px"
+                    loading={priority ? "eager" : "lazy"}
                 />
             </div>
 

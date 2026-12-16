@@ -1,0 +1,128 @@
+/* Conteneur */
+
+.sortContainer {
+    position: relative;
+    z-index: 10;
+    box-sizing: border-box;
+    width: 220px;
+    height: 69px;
+    border-radius: 5px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+
+    /* une seule taille et une seule graisse pour tous les libellés
+       (à ajuster selon la maquette, avec une graisse chargée dans layout.js) */
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+/* En-tête (fermé) : tri en cours + flèche */
+
+.sortButton {
+    position: relative;
+    z-index: 2;
+    /* reste au-dessus de la liste */
+    box-sizing: border-box;
+    /* le padding est compté dans les 100% */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    height: 69px;
+    padding: 0 10%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    /* un <button> n'hérite pas de la police par défaut */
+    cursor: pointer;
+}
+
+.sortButton img {
+    flex-shrink: 0;
+}
+
+/* Bouton fermé : survol et focus clavier, comme la charte */
+
+.sortContainer:not(.open) .sortButton {
+    border-radius: 5px;
+}
+
+.sortContainer:not(.open) .sortButton:hover,
+.sortContainer:not(.open) .sortButton:focus-visible {
+    background-color: var(--color-secondary);
+    color: #000000;
+    outline: none;
+}
+
+/* Ouvert : le bouton ne garde que la flèche, à la même place */
+
+.sortContainer.open .sortButton {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+}
+
+.sortContainer.open .sortLabel {
+    display: none;
+}
+
+/* Liste : posée sur l'en-tête, la 1re option prend sa ligne */
+
+.sortList {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 10px;
+    list-style: none;
+    background-color: var(--color-primary);
+    border-radius: 5px;
+    overflow: hidden;
+    /* le fond saumon de la 1re option suit les coins arrondis */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Options : pleine largeur pour que le fond saumon remplisse la ligne */
+
+.sortOption {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 12px 10%;
+    height: 69px;
+    cursor: pointer;
+}
+
+/* 1re option : même hauteur que l'en-tête, place laissée à la flèche */
+.sortOption:first-child {
+    display: flex;
+    align-items: center;
+    height: 69px;
+    padding: 0 68px 0 10%;
+    /* 20 + 28 (flèche) + 20 */
+}
+
+/* Séparateurs en retrait : toutes les options sauf la première */
+.sortOption+.sortOption::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    border-top: 1px solid #FFFFFF;
+}
+
+/* Survol et focus clavier */
+.sortOption:hover,
+.sortOption:focus-visible {
+    background-color: var(--color-secondary);
+    color: #000000;
+    outline: none;
+}

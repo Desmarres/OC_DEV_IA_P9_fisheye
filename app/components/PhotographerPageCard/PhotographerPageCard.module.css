@@ -1,0 +1,62 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 313px;
+    background-color: var(--color-background_gray);
+    padding: 4%;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.title {
+    font-size: 4.5em;
+    font-weight: 400;
+    text-align: center;
+    color: var(--color-tertiary);
+}
+
+.location {
+    font-weight: 400;
+    font-size: 1.7em;
+    color: var(--color-primary);
+}
+
+.tagline {
+    font-weight: 400;
+    font-size: 1.2em;
+    color: #525252;
+}
+
+.button {
+    height: 69px;
+    font-size: 1.4em;
+    padding: 0 2%;
+    color: #FFFFFF;
+    font-weight: 700;
+    background-color: var(--color-primary);
+}
+
+.button:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 4px;
+}
+
+.imageContainer {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.portrait {
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.3);
+}
