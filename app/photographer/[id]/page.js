@@ -36,7 +36,10 @@ export default async function PhotographePage({ params }) {
                     country={photographer.country}
                     tagline={photographer.tagline}
                 />
-                <MediaGallery medias={medias} />
+                <MediaGallery
+                    medias={medias}
+                    price={photographer.price}
+                />
             </main>
         </>
     );

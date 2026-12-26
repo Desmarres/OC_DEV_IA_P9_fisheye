@@ -1,7 +1,7 @@
 import Image from "next/image";
 import styles from "./MediaCard.module.css";
 
-export default function MediaCard({ image, video, title, likes, priority = false }) {
+export default function MediaCard({ image, video, title, likes, onLike, priority = false }) {
     return (
         <figure className={styles.container}>
             <div className={styles.mediaContainer}>
@@ -29,12 +29,19 @@ export default function MediaCard({ image, video, title, likes, priority = false
                 </p>
                 <div className={styles.likes}>
                     <p>{likes}</p>
-                    <Image
-                        src="/icons/heart.svg"
-                        alt=""
-                        width={18}
-                        height={19}
-                    />
+                    <button
+                        type="button"
+                        className={styles.likeButton}
+                        onClick={onLike}
+                        aria-label={`Ajouter un like à ${title}`}
+                    >
+                        <Image
+                            src="/icons/heart.svg"
+                            alt=""
+                            width={18}
+                            height={19}
+                        />
+                    </button>
                 </div>
             </figcaption>
         </figure>

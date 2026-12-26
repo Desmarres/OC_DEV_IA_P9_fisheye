@@ -44,3 +44,15 @@
     align-items: center;
     gap: 8px
 }
+
+.likeButton {
+    padding: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.likeButton:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
