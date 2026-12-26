@@ -2,7 +2,7 @@
     position: relative;
     width: calc(85% / 3);
     aspect-ratio: 1 / 1;
-    height: 330px;
+    height: 350px;
     margin: 0;
     overflow: hidden;
 }
@@ -10,7 +10,7 @@
 .mediaContainer {
     position: relative;
     width: 100%;
-    height: 100%;
+    height: 85%;
     overflow: hidden;
 }
 
@@ -21,7 +21,6 @@
 .video {
     width: 100%;
     height: 100%;
-    object-fit: contain;
     background-color: black;
 }
 
@@ -30,7 +29,7 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 30px;
+    height: 15%;
     display: flex;
     align-items: center;
     font-size: 1.2em;

@@ -13,10 +13,7 @@
     margin: 0;
 }
 
-.notFound h2 {
-    font-size: 2rem;
-}
-
 .notFound a {
     margin-top: 2rem;
+    text-decoration: underline;
 }

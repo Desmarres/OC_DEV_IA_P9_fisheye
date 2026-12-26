@@ -36,13 +36,14 @@ export default function MediaGallery({ medias }) {
                 />
             </div>
             <div className={styles.gallery}>
-                {sortedMedias.map((media) => (
+                {sortedMedias.map((media, index) => (
                     <MediaCard
                         key={media.id}
                         image={media.image}
                         video={media.video}
                         title={media.title}
                         likes={media.likes}
+                        priority={index < 3}
                     />
                 ))}
             </div>

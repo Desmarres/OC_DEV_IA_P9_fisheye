@@ -1,15 +1,16 @@
 import Image from "next/image";
 import styles from "./MediaCard.module.css";
 
-export default function MediaCard({ image, video, title, likes }) {
+export default function MediaCard({ image, video, title, likes, priority = false }) {
     return (
         <figure className={styles.container}>
             <div className={styles.mediaContainer}>
                 {video ? (
                     <video
-                        src={`/${video}`}
-                        controls
+                        src={`/${video}#t=0.1`}
+                        aria-label={title}
                         className={`${styles.media} ${styles.video}`}
+                        preload="metadata"
                     />
                 ) : (
                     <Image
@@ -18,7 +19,7 @@ export default function MediaCard({ image, video, title, likes }) {
                         className={styles.media}
                         fill
                         sizes="(max-width: 768px) 100vw, 30vw"
-                        priority
+                        loading={priority ? "eager" : "lazy"}
                     />
                 )}
             </div>

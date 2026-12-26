@@ -3,10 +3,10 @@ import PhotographerPageCard from '../../components/PhotographerPageCard/Photogra
 import MediaGallery from '../../components/MediaGallery/MediaGallery';
 import { getAllMediasForPhotographer, getPhotographer } from '../../lib/prisma-db';
 import { notFound } from 'next/navigation';
+import styles from './page.module.css';
 
 export default async function PhotographePage({ params }) {
-
-    // récupération dans l'id dans les paramètres
+    // Récupération de l'id dans les paramètres
     const { id } = await params;
     const photographerId = Number(id);
 
@@ -15,7 +15,7 @@ export default async function PhotographePage({ params }) {
         notFound();
     }
 
-    // récupération du photographe
+    // Récupération du photographe
     const photographer = await getPhotographer(photographerId);
 
     // Vérification de l'existence du photographe
@@ -28,7 +28,7 @@ export default async function PhotographePage({ params }) {
     return (
         <>
             <Header />
-            <main>
+            <main className={styles.container}>
                 <PhotographerPageCard
                     name={photographer.name}
                     portrait={photographer.portrait}
