@@ -9,10 +9,7 @@
     border-radius: 5px;
     background-color: var(--color-primary);
     color: #FFFFFF;
-
-    /* une seule taille et une seule graisse pour tous les libellés
-       (à ajuster selon la maquette, avec une graisse chargée dans layout.js) */
-    font-size: 1.1em;
+    font-size: var(--font-18);
     font-weight: 700;
 }
 

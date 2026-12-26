@@ -19,7 +19,7 @@
 }
 
 .title {
-    font-size: 2.2em;
+    font-size: var(--font-36);
     font-weight: 400;
     text-align: center;
     color: var(--color-tertiary);

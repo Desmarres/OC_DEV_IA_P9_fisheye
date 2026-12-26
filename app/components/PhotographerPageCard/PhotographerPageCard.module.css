@@ -5,6 +5,7 @@
     height: 313px;
     background-color: var(--color-background_gray);
     padding: 4%;
+    column-gap: 5%;
 }
 
 .description {
@@ -15,27 +16,26 @@
 }
 
 .title {
-    font-size: 4.5em;
+    font-size: var(--font-64);
     font-weight: 400;
-    text-align: center;
     color: var(--color-tertiary);
 }
 
 .location {
     font-weight: 400;
-    font-size: 1.7em;
+    font-size: var(--font-24);
     color: var(--color-primary);
 }
 
 .tagline {
     font-weight: 400;
-    font-size: 1.2em;
+    font-size: var(--font-18);
     color: #525252;
 }
 
 .button {
     height: 69px;
-    font-size: 1.4em;
+    font-size: var(--font-20);
     padding: 0 2%;
     color: #FFFFFF;
     font-weight: 700;

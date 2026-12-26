@@ -4,6 +4,18 @@
   --color-tertiary: #D3573C;
   --color-price: #757575;
   --color-background_gray: #FAFAFA;
+  --color-label-form: #312E2E;
+  --font-64: clamp(40px, 4.444vw, 64px);
+  --font-48: clamp(32px, 3.333vw, 48px);
+  --font-36: clamp(27px, 2.5vw, 36px);
+  --font-32: clamp(24px, 2.222vw, 32px);
+  --font-24: clamp(18px, 1.667vw, 24px);
+  --font-20: clamp(16px, 1.389vw, 20px);
+  --font-18: clamp(14px, 1.25vw, 18px);
+  --font-16: clamp(14px, 1.111vw, 16px);
+  --font-13: clamp(10px, 0.903vw, 13px);
+  --font-10: clamp(8px, 0.694vw, 10px);
+  --font-9: clamp(8px, 0.625vw, 9px);
 }
 
 *,
