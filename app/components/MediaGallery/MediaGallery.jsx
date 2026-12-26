@@ -6,11 +6,13 @@ import MediaSort from '../MediaSort/MediaSort';
 import styles from './MediaGallery.module.css';
 import LikesCounter from '../LikesCounter/LikesCounter';
 import { addLike } from '../../actions/likes';
+import Lightbox from '../Lightbox/Lightbox';
 
 export default function MediaGallery({ medias, price }) {
 
     const [sortOrder, setSortOrder] = useState('popular');
     const [mediaList, setMediaList] = useState(medias);
+    const [openMediaId, setOpenMediaId] = useState(null);
 
     // Calculer le total des likes des médias
     const totalLikes = mediaList.reduce((sum, media) => sum + media.likes, 0);
@@ -59,6 +61,17 @@ export default function MediaGallery({ medias, price }) {
         }
     });
 
+    // Retrouver le média ouvert dans l'ordre affiché
+    const currentIndex = sortedMedias.findIndex((media) => media.id === openMediaId);
+    const currentMedia = sortedMedias[currentIndex];
+
+    // Avancer (1) ou reculer (-1), en boucle
+    const navigate = (step) => {
+        const count = sortedMedias.length;
+        const newIndex = (currentIndex + step + count) % count;
+        setOpenMediaId(sortedMedias[newIndex].id);
+    };
+
     return (
         <section className={styles.container} aria-label="Galerie des photographies">
             <div className={styles.sort}>
@@ -77,6 +90,7 @@ export default function MediaGallery({ medias, price }) {
                         title={media.title}
                         likes={media.likes}
                         onLike={() => handleLike(media.id)}
+                        onOpen={() => setOpenMediaId(media.id)}
                         priority={index < 3}
                     />
                 ))}
@@ -85,6 +99,15 @@ export default function MediaGallery({ medias, price }) {
                 totalLikes={totalLikes}
                 price={price}
             />
+
+            {currentMedia && (
+                <Lightbox
+                    media={currentMedia}
+                    onClose={() => setOpenMediaId(null)}
+                    onPrevious={() => navigate(-1)}
+                    onNext={() => navigate(1)}
+                />
+            )}
         </section>
     );
 }

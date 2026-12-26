@@ -1,10 +1,15 @@
 import Image from "next/image";
 import styles from "./MediaCard.module.css";
 
-export default function MediaCard({ image, video, title, likes, onLike, priority = false }) {
+export default function MediaCard({ image, video, title, likes, onLike, onOpen, priority = false }) {
     return (
         <figure className={styles.container}>
-            <div className={styles.mediaContainer}>
+            <button
+                type="button"
+                className={styles.mediaContainer}
+                onClick={onOpen}
+                aria-label={`Agrandir ${title}`}
+            >
                 {video ? (
                     <video
                         src={`/${video}#t=0.1`}
@@ -22,7 +27,7 @@ export default function MediaCard({ image, video, title, likes, onLike, priority
                         loading={priority ? "eager" : "lazy"}
                     />
                 )}
-            </div>
+            </button>
             <figcaption className={styles.caption}>
                 <p>
                     {title}
